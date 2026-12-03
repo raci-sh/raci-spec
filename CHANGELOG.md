@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.3](https://github.com/raci-sh/raci-spec/compare/v1.0.2...v1.0.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **spec:** close review gaps in the violation test and the locks ([4f1463d](https://github.com/raci-sh/raci-spec/commit/4f1463dbed820fa0d089be1728776c13c3998fa5))
+* **spec:** count an activity brought into force as part of a change ([09098a3](https://github.com/raci-sh/raci-spec/commit/09098a3ef616ca32ec26f3e9f933b93e1ba59750))
+* **spec:** count an activity brought into force as part of a change ([f270aa7](https://github.com/raci-sh/raci-spec/commit/f270aa7a5d43648d47c0607799c9e8536797d085))
+* **spec:** lock the logs of a realm tree for each command ([643f448](https://github.com/raci-sh/raci-spec/commit/643f448085e5e12d7ade71f2b8032a2414b8cfed))
+* **spec:** record in each commit marker the heads of the logs it read ([288aaef](https://github.com/raci-sh/raci-spec/commit/288aaefaa1b636923997244c802496e8e3066128))
+* **spec:** reject a change only for a violation it takes part in ([d40bf68](https://github.com/raci-sh/raci-spec/commit/d40bf68d462a9b79fc4be2aff3a32484fe2aca78))
+* **spec:** report violations inside the tree and missing read heads ([37ac568](https://github.com/raci-sh/raci-spec/commit/37ac5680d96949c50bd61b1a66405f92e35d0a42))
+* **spec:** serialise realm-tree changes and detect in-tree violations ([e9c7bb6](https://github.com/raci-sh/raci-spec/commit/e9c7bb625600983ad044b3ca2c588f505666ada9))
+
 ## [1.0.2](https://github.com/raci-sh/raci-spec/compare/v1.0.1...v1.0.2) (2026-11-26)
 
 
