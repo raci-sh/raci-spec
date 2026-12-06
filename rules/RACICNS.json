@@ -6,9 +6,9 @@
     "description": "The named constraints that express strictness, and how a violating change is handled (SPEC.md section 2)."
   },
   "rule_set": {
-    "version": "0.1.111",
-    "timestamp": "2026-12-06T10:02:39Z",
-    "hash": "blake3:7b439cb5abb81f265c5204e498d6636ab226b0f0c0349fbdb3fac852fe95e860"
+    "version": "0.1.112",
+    "timestamp": "2026-12-06T10:32:43Z",
+    "hash": "blake3:110a587b30b86bf79515617c06ff4c1df451bc5f33971bed278c5c411580bfed"
   },
   "rules": [
     {
@@ -846,6 +846,15 @@
       "rule_ref": "RACICNS-045",
       "type": "reference",
       "content": "SPEC.md section 3.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-043/02",
+      "rule_ref": "RACICNS-043",
+      "type": "clarification",
+      "content": "The activity-set rules in force in a realm are those recorded in force in its log (SPEC.md section 6), inherited ones included.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
       "revision": 0

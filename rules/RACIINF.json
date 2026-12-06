@@ -6,9 +6,9 @@
     "description": "Triggered inference rules, ESIS style: shape, actions, non-recursion, evaluation order and composition of deltas (SPEC.md section 3.1)."
   },
   "rule_set": {
-    "version": "0.1.100",
-    "timestamp": "2026-12-06T10:02:10Z",
-    "hash": "blake3:7d4d8f6ead007013c31b7affd593f30bcb65534f3bfa1d7f3da49d43a5a29e5c"
+    "version": "0.1.104",
+    "timestamp": "2026-12-06T10:32:43Z",
+    "hash": "blake3:bf814bdf64364d70506cac7d7522785fb14ac6eaad3557461f62180b20d6b6e0"
   },
   "rules": [
     {
@@ -357,7 +357,7 @@
       "id": "RACIINF-039",
       "revision": 0,
       "state": "D",
-      "body": "A map or strip action that names neither an activity nor a source activity MUST read each activity on the target from the activity of the same name on the source, and MUST write nothing on an activity that the source does not have.",
+      "body": "A map or strip action that names neither an activity nor a source activity MUST write on each activity of the target only what it reads on the activity of the same name on the source.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
       "supersedes": null
@@ -393,7 +393,7 @@
       "id": "RACIINF-043",
       "revision": 0,
       "state": "D",
-      "body": "A map or strip action MUST NOT read a grant on an activity that is not on its source.",
+      "body": "A map or strip action MUST NOT read a grant on an activity that is not on its source after the change, even where it reads the roles held before the change.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
       "supersedes": null
@@ -402,7 +402,7 @@
       "id": "RACIINF-044",
       "revision": 0,
       "state": "D",
-      "body": "A change that fires an action naming an activity that is not on the target, or a source activity that is not on the source, MUST be rejected with invalid-change.",
+      "body": "A change that fires a rule with an action naming an activity that is not on the target MUST be rejected with invalid-change.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
       "supersedes": null
@@ -411,7 +411,7 @@
       "id": "RACIINF-045",
       "revision": 0,
       "state": "D",
-      "body": "A rule fired by an entry event MUST apply its map and strip actions only to the activities on the target that read the activity of that event.",
+      "body": "A rule fired by an entry event on the source of a map or strip action MUST apply that action only to the activities on the target that read the activity of that event.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
       "supersedes": null
@@ -421,6 +421,24 @@
       "revision": 0,
       "state": "D",
       "body": "An add-issuer action MUST NOT name a source activity.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
+      "supersedes": null
+    },
+    {
+      "id": "RACIINF-047",
+      "revision": 0,
+      "state": "D",
+      "body": "A change that fires a rule with a map or strip action that names an activity or a source activity and reads an activity that is not on its source MUST be rejected with invalid-change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
+      "supersedes": null
+    },
+    {
+      "id": "RACIINF-048",
+      "revision": 0,
+      "state": "D",
+      "body": "A rule fired by an entry event on its target MUST apply each map or strip action whose source is another resource only to the activity of that event.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
       "supersedes": null
@@ -853,6 +871,24 @@
     {
       "id": "RACIINF-046/01",
       "rule_ref": "RACIINF-046",
+      "type": "reference",
+      "content": "SPEC.md section 3.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
+      "revision": 0
+    },
+    {
+      "id": "RACIINF-047/01",
+      "rule_ref": "RACIINF-047",
+      "type": "reference",
+      "content": "SPEC.md section 3.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
+      "revision": 0
+    },
+    {
+      "id": "RACIINF-048/01",
+      "rule_ref": "RACIINF-048",
       "type": "reference",
       "content": "SPEC.md section 3.1",
       "added_by": "github:pleberre",
