@@ -6,9 +6,9 @@
     "description": "The named constraints that express strictness, and how a violating change is handled (SPEC.md section 2)."
   },
   "rule_set": {
-    "version": "0.1.107",
-    "timestamp": "2026-12-03T11:18:16Z",
-    "hash": "blake3:98476b4bede4a1e3ef2b3ef30e523b202db6e36b84a3a6f6e4df83f0d47697b5"
+    "version": "0.1.111",
+    "timestamp": "2026-12-06T10:02:39Z",
+    "hash": "blake3:7b439cb5abb81f265c5204e498d6636ab226b0f0c0349fbdb3fac852fe95e860"
   },
   "rules": [
     {
@@ -396,6 +396,24 @@
       "body": "The activities on a resource MUST be the activities that the activity-set rules in force in the realm that owns it define on its type.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "supersedes": null
+    },
+    {
+      "id": "RACICNS-044",
+      "revision": 0,
+      "state": "D",
+      "body": "A change that creates a resource of a type that has no activity in force after the change MUST be rejected with invalid-change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
+      "supersedes": null
+    },
+    {
+      "id": "RACICNS-045",
+      "revision": 0,
+      "state": "D",
+      "body": "A change after which a live resource that had an activity before it has none MUST be rejected with invalid-change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
       "supersedes": null
     }
   ],
@@ -812,6 +830,24 @@
       "content": "SPEC.md section 2",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-044/01",
+      "rule_ref": "RACICNS-044",
+      "type": "reference",
+      "content": "SPEC.md section 3.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-045/01",
+      "rule_ref": "RACICNS-045",
+      "type": "reference",
+      "content": "SPEC.md section 3.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-06",
       "revision": 0
     }
   ]
