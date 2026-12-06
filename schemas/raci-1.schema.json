@@ -163,6 +163,9 @@
         "source-type": {
           "$ref": "#/$defs/concreteType"
         },
+        "source-activity": {
+          "$ref": "#/$defs/name"
+        },
         "from-role": {
           "$ref": "#/$defs/role"
         },
@@ -235,6 +238,11 @@
               {
                 "required": [
                   "held-role"
+                ]
+              },
+              {
+                "required": [
+                  "source-activity"
                 ]
               }
             ]
