@@ -93,17 +93,28 @@ A rule has:
 - **trigger type** (optional): the resource type whose entry change fires the rule (e.g. module, location). Absent for a change on the target itself. A rule with a trigger type must have an entry operation (`add`, `update` or `remove`), never `new`, and fires on entry events of that type with that operation, for each target whose source (below) binds to the changed resource.
 - **selector** (optional): `{"realm": <realm id>, "id": <resource id>}`, names the one source resource explicitly, instead of the default search below. Valid only on a rule with a `map` or `strip` action.
 - **actions**, from a small vocabulary (taken from ESIS):
-  - `map(source-type, from-role, to-role)`: parties holding `from-role` on the source get `to-role` on the target. ESIS example: module R becomes audit A, module A becomes audit I.
+  - `map(source-type, from-role, to-role)`: parties holding `from-role` on the source get `to-role` on the target, on the activities below. ESIS example: module R becomes audit A, module A becomes audit I.
   - `add-issuer(role)`: the party creating the target gets `role`. Only valid in rules whose operation is `new`, the one operation that has a creating party.
-  - `strip(source-type, held-role, role)`: parties holding `held-role` on the source of `source-type` lose `role` on the target (ESIS: a module I loses A and R on the audit).
+  - `strip(source-type, held-role, role)`: parties holding `held-role` on the source of `source-type` lose `role` on the target, on the activities below (ESIS: a module I loses A and R on the audit).
 
-An action may name an **activity**; an action that names none applies to every activity on the target. The wildcard `*` is valid only as a target type, never as a source type or trigger type.
+**Activities.** The activities on a resource are those that the `activity-set` rules in force in the realm that owns it define on its type (section 2). An action may name an `activity` on the target, and a `map` or `strip` may also name a `source-activity` on the source. A `map` or `strip` reads the grants of the source on one activity and writes on one or every activity of the target:
+
+| Names | Reads on the source | Writes on the target |
+| --- | --- | --- |
+| neither | each activity of the target, by the same name | that activity, and nothing on one that the source does not have |
+| `activity` | that activity | that activity |
+| `activity` and `source-activity` | `source-activity` | `activity` |
+| `source-activity` | `source-activity` | every activity |
+
+So `map(module, R, A)` with `source-activity: deliver` gives A on every activity of the audit to the parties holding R on `deliver` of the module, and without it, R on each activity of the module becomes A on the audit activity of the same name. A `map` or `strip` never reads a grant on an activity that is not on the source, even one that an entry recorded before it came into force (section 2). `add-issuer` has no source: it writes the `activity` that it names, or every activity on the target when it names none, and it never has a `source-activity`. If a named `activity` is not on the target, or a `source-activity` is not on the source, a change that fires the rule is rejected with `invalid-change`, so an action is never skipped silently.
+
+The wildcard `*` is valid only as a target type, never as a source type or trigger type.
 
 Any action may carry the attribute `add-only`: it then adds missing entries and never changes an existing one.
 
 **Source binding.** `map` and `strip` locate their source as the nearest resource of the action's `source-type`, searching the target itself first and then its parent links. So an action whose source type is the target's own type reads the target (the case of an entry event on the target with no trigger type), and `map(module, R, A)` on a new audit reads the audit's parent module. A rule that names a selector uses that resource instead, for each of its `map` and `strip` actions. Its realm is the realm in whose log the rule is in force or one of that realm's ancestors, never a descendant, and only that resource matches, so no other realm can substitute one of its own. A rule imported from a dependency realm has no selector (section 6.2). If it does not exist, or is not of an action's `source-type`, a change that fires the rule is rejected with `invalid-change`, so a `strip` is never skipped silently.
 
-**Which party.** On `new`, `map` and `strip` read every party on the source. A rule fired by an entry event applies its `map` and `strip` actions only to the party of that event, as ESIS feeds only the changed entry to its rules. So a change on the source never grants again a role that was removed by hand from another party.
+**Which party.** On `new`, `map` and `strip` read every party on the source. A rule fired by an entry event applies its `map` and `strip` actions only to the party of that event, and only on the target activities that read the activity of that event, as ESIS feeds only the changed entry to its rules. So a change on the source never grants again a role that was removed by hand from another party.
 
 - A `strip` fired by a `remove` reads the roles that the party held on the source before the change; a `map`, and a `strip` fired by an `add` or `update`, read them after it. The roles a party holds on the source are its grants there in the realm of the change (section 3), ancestor realms' entries included. So `strip(module, R, A)` on `remove` takes the audit A from the party that held module R before the change, even when an ancestor's entry still gives it module R, and a `map` fired by a `remove` grants only what the party still holds on the source after the change: nothing when the removed entry was its only one there.
 - A `replace` event fires rules as the `add`, `update` or `remove` that its roles before and after amount to: from none to some is `add`, from some to none is `remove`, otherwise `update`.
@@ -275,7 +286,7 @@ The structured source of a RACI.sh configuration rule is the content of a SteerS
 An **inference** payload follows section 3.1:
 
 - `target-type` is a resource type or the wildcard `*` (only here). `operation` is `new`, `add`, `update` or `remove`. `trigger-type`, a concrete type, is allowed only with `add`, `update` or `remove`. `selector`, optional and allowed only with a `map` or `strip` action, is `{"realm": <realm id>, "id": <resource id>}` (section 3.1).
-- `actions` is a non-empty list, in order. Each action has `action` (`map`, `add-issuer` or `strip`), an optional `activity` (absent means every activity on the target, section 3.1), and an optional boolean `add-only`. `map` also has `source-type`, `from-role` and `to-role`; `add-issuer` has `role` and is valid only when `operation` is `new`; `strip` has `source-type`, `held-role` and `role`. A `source-type` is a concrete type, never `*`. Roles are `R`, `A`, `C` or `I`.
+- `actions` is a non-empty list, in order. Each action has `action` (`map`, `add-issuer` or `strip`), an optional `activity` and, on `map` and `strip` only, an optional `source-activity` (section 3.1 says which activities each action reads and writes), and an optional boolean `add-only`. `map` also has `source-type`, `from-role` and `to-role`; `add-issuer` has `role` and is valid only when `operation` is `new`; `strip` has `source-type`, `held-role` and `role`. A `source-type` is a concrete type, never `*`. Roles are `R`, `A`, `C` or `I`.
 
 **Not defined here.** The mapping from a payload to the prose body of a rendered rule (the rendering of section 6) is not defined yet: the default rules' bodies are authored by hand beside their payloads, and the rule that a rendered rule is never hand-edited takes effect with the renderer.
 
