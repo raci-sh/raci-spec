@@ -7,8 +7,8 @@
   },
   "rule_set": {
     "version": "0.1.112",
-    "timestamp": "2026-12-06T10:32:43Z",
-    "hash": "blake3:110a587b30b86bf79515617c06ff4c1df451bc5f33971bed278c5c411580bfed"
+    "timestamp": "2026-12-06T10:51:43Z",
+    "hash": "blake3:260abb48c147114d92ed332ae186f0b7a92e257c3c4eb9a65d6c4035d8d5c2a5"
   },
   "rules": [
     {
@@ -854,7 +854,7 @@
       "id": "RACICNS-043/02",
       "rule_ref": "RACICNS-043",
       "type": "clarification",
-      "content": "The activity-set rules in force in a realm are those recorded in force in its log (SPEC.md section 6), inherited ones included.",
+      "content": "The activity-set rules in force in a realm include those in force in its ancestors, the union along the realm path (SPEC.md section 3).",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
       "revision": 0
