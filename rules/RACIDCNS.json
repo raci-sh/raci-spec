@@ -6,16 +6,16 @@
     "description": "Inheritable default constraint configuration shipped for customer realms; structured bodies live in structured notes (SPEC.md sections 2 and 6)."
   },
   "rule_set": {
-    "version": "0.1.9",
-    "timestamp": "2026-11-09T17:24:59Z",
-    "hash": "blake3:683ee0b561013c3b1bb810fe62351bb91cdc5b52e74808d84bf7ca2a96978d23"
+    "version": "0.1.10",
+    "timestamp": "2026-12-08T16:28:15Z",
+    "hash": "blake3:643c7177e3ff9cb8e6230098bb214834896bec0f7ba317f14048976ec88e0d43"
   },
   "rules": [
     {
       "id": "RACIDCNS-001",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "The strict preset MUST enable the constraints single-accountable, single-responsible, one-role-per-party and min-ra.",
+      "body": "The strict preset MUST name the constraints single-accountable, single-responsible, one-role-per-party and min-ra.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-06",
       "supersedes": null

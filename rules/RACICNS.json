@@ -6,9 +6,9 @@
     "description": "The named constraints that express strictness, and how a violating change is handled (SPEC.md section 2)."
   },
   "rule_set": {
-    "version": "0.1.112",
-    "timestamp": "2026-12-06T10:51:43Z",
-    "hash": "blake3:260abb48c147114d92ed332ae186f0b7a92e257c3c4eb9a65d6c4035d8d5c2a5"
+    "version": "0.1.122",
+    "timestamp": "2026-12-08T16:28:15Z",
+    "hash": "blake3:db47d97a8392127f56c2e05285a621d92c6b6f15c1c55b604d06e1f0726fe3e2"
   },
   "rules": [
     {
@@ -414,6 +414,51 @@
       "body": "A change after which a live resource that had an activity before it has none MUST be rejected with invalid-change.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
+      "supersedes": null
+    },
+    {
+      "id": "RACICNS-046",
+      "revision": 0,
+      "state": "D",
+      "body": "A preset or constraint-default rule in force MUST NOT enable a constraint.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "supersedes": null
+    },
+    {
+      "id": "RACICNS-047",
+      "revision": 0,
+      "state": "D",
+      "body": "Enabling a preset MUST append, as one change, one constraint event with operation enable for each constraint that the preset names and that the realm or an ancestor has not enabled yet.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "supersedes": null
+    },
+    {
+      "id": "RACICNS-048",
+      "revision": 0,
+      "state": "D",
+      "body": "Enabling a preset whose constraints the realm or an ancestor has all enabled already MUST append nothing.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "supersedes": null
+    },
+    {
+      "id": "RACICNS-049",
+      "revision": 0,
+      "state": "D",
+      "body": "Enabling a preset that is not in force in the realm or an ancestor MUST fail and exit with 2 without writing to the log.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "supersedes": null
+    },
+    {
+      "id": "RACICNS-050",
+      "revision": 0,
+      "state": "D",
+      "body": "Enabling a preset MUST use the constraints that the preset names as it is in force in the realm, after overrides.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
       "supersedes": null
     }
   ],
@@ -857,6 +902,51 @@
       "content": "The activity-set rules in force in a realm include those in force in its ancestors, the union along the realm path (SPEC.md section 3).",
       "added_by": "github:pleberre",
       "added_at": "2026-12-06",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-046/01",
+      "rule_ref": "RACICNS-046",
+      "type": "reference",
+      "content": "SPEC.md section 2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-047/01",
+      "rule_ref": "RACICNS-047",
+      "type": "reference",
+      "content": "SPEC.md section 2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-048/01",
+      "rule_ref": "RACICNS-048",
+      "type": "reference",
+      "content": "SPEC.md section 2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-049/01",
+      "rule_ref": "RACICNS-049",
+      "type": "reference",
+      "content": "SPEC.md section 2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
+      "revision": 0
+    },
+    {
+      "id": "RACICNS-050/01",
+      "rule_ref": "RACICNS-050",
+      "type": "reference",
+      "content": "SPEC.md section 2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
       "revision": 0
     }
   ]
