@@ -7,8 +7,8 @@
   },
   "rule_set": {
     "version": "0.1.122",
-    "timestamp": "2026-12-08T16:28:15Z",
-    "hash": "blake3:db47d97a8392127f56c2e05285a621d92c6b6f15c1c55b604d06e1f0726fe3e2"
+    "timestamp": "2026-12-08T16:37:53Z",
+    "hash": "blake3:5ad790a5a8dbcefbf0b5738a87c675c5c4652ac945f083d92cc483b7e1ef9750"
   },
   "rules": [
     {
@@ -429,7 +429,7 @@
       "id": "RACICNS-047",
       "revision": 0,
       "state": "D",
-      "body": "Enabling a preset MUST append, as one change, one constraint event with operation enable for each constraint that the preset names and that the realm or an ancestor has not enabled yet.",
+      "body": "Enabling a preset MUST append, as one change, one constraint event with operation enable for each constraint that the preset names and that the realm or an ancestor has not enabled yet, in code point order of the constraint names.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-08",
       "supersedes": null
@@ -456,7 +456,7 @@
       "id": "RACICNS-050",
       "revision": 0,
       "state": "D",
-      "body": "Enabling a preset MUST use the constraints that the preset names as it is in force in the realm, after overrides.",
+      "body": "Enabling a preset MUST use the constraints that the preset names as it is in force in the realm or an ancestor, after overrides.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-08",
       "supersedes": null

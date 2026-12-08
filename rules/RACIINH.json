@@ -6,9 +6,9 @@
     "description": "Tighten-only inheritance of constraint policy, the override lint, and entry resolution across realm levels (SPEC.md section 3)."
   },
   "rule_set": {
-    "version": "0.1.27",
-    "timestamp": "2026-12-08T16:28:45Z",
-    "hash": "blake3:12120cf6c03e65ccc1c82e9b6eccec2c8ea0339c85b81de7c30e8d9ff3ea516e"
+    "version": "0.1.30",
+    "timestamp": "2026-12-08T16:37:53Z",
+    "hash": "blake3:0dd2a2fc9d3bed6ff1bb7d23b735b40ce5e32e5d2d00b186181397efbfed953d"
   },
   "rules": [
     {
@@ -76,9 +76,9 @@
     },
     {
       "id": "RACIINH-008",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "An override that the lint cannot prove not weaker MUST be rejected.",
+      "body": "An override of a conflict-pair rule that the lint cannot prove not weaker MUST be rejected.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
       "supersedes": null
@@ -117,6 +117,15 @@
       "body": "A change MUST be rejected with invalid-change when a role that its inference strips is still granted by an ancestor realm.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
+      "supersedes": null
+    },
+    {
+      "id": "RACIINH-013",
+      "revision": 0,
+      "state": "D",
+      "body": "The override lint MUST NOT compare preset or constraint-default rules for strength, since they enable no constraint.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
       "supersedes": null
     }
   ],
@@ -227,6 +236,15 @@
       "content": "SPEC.md section 3",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
+      "revision": 0
+    },
+    {
+      "id": "RACIINH-013/01",
+      "rule_ref": "RACIINH-013",
+      "type": "reference",
+      "content": "SPEC.md section 3",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-08",
       "revision": 0
     }
   ]
