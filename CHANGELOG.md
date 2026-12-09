@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.4](https://github.com/raci-sh/raci-spec/compare/v1.0.3...v1.0.4) (2026-12-06)
+
+
+### Bug Fixes
+
+* **spec:** close the gaps the review found in activity pairing ([e4f08c3](https://github.com/raci-sh/raci-spec/commit/e4f08c3c4cc8556c307c5fc437be41be3f18b532))
+* **spec:** define which activities inference actions read and write ([aa22aab](https://github.com/raci-sh/raci-spec/commit/aa22aab4a52c43c25a2d84a20fbafd11a55b59c4))
+* **spec:** define which activities inference actions read and write ([c2678ad](https://github.com/raci-sh/raci-spec/commit/c2678ad94122a1cdca1256500a7c323edd47a122))
+* **spec:** let map and strip name the source activity they read ([83ab91a](https://github.com/raci-sh/raci-spec/commit/83ab91a00cd0e40026c2c48df97c18424b9372af))
+* **spec:** reject a resource left without an activity ([dc0376b](https://github.com/raci-sh/raci-spec/commit/dc0376bdb6e4b435aa4a9064abff2ddd307205a6))
+* **spec:** take a resource's activities along the realm path ([8256133](https://github.com/raci-sh/raci-spec/commit/8256133c116f3bf02113e1ef70457abfaa62d580))
+
 ## [1.0.3](https://github.com/raci-sh/raci-spec/compare/v1.0.2...v1.0.3) (2026-12-03)
 
 
