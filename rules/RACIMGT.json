@@ -6,16 +6,16 @@
     "description": "Rules in force, bootstrap, rendering into SteerSpec and customer realms (SPEC.md section 6)."
   },
   "rule_set": {
-    "version": "0.1.97",
-    "timestamp": "2026-11-22T15:10:39Z",
-    "hash": "blake3:91b63fa7736eaf9d8c1503526a0fdc521b9efab172bbf1c26bfca0c77d2515aa"
+    "version": "0.1.98",
+    "timestamp": "2026-12-08T16:37:53Z",
+    "hash": "blake3:0fb4aff9be8981493256f97c48cc006648ad732c677a52797cf7a197d6504277"
   },
   "rules": [
     {
       "id": "RACIMGT-001",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "RACI.sh configuration rules, meaning constraints, inference rules and default rule-management rules, MUST have a structured source that the raci CLI evaluates deterministically.",
+      "body": "RACI.sh configuration rules, meaning preset, constraint-default, conflict-pair, activity-set and inference rules and the default rule-management rules, MUST have a structured source that the raci CLI evaluates deterministically.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
       "supersedes": null
