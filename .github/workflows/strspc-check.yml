@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@0f165a7f7d88982e2594c67e7f8198770e286265  # v1
+    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@b53f0a49121bbdd8aacfa57cb174aec2b8bb3893  # v1.8.0
     permissions:
       contents: read
       pull-requests: read
