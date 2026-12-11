@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.5](https://github.com/raci-sh/raci-spec/compare/v1.0.4...v1.0.5) (2026-12-11)
+
+
+### Bug Fixes
+
+* **spec:** close the gaps the review found in preset enabling ([b4faf79](https://github.com/raci-sh/raci-spec/commit/b4faf79d2eb29a7f8c1ced3ed945ba40e63b1161))
+* **spec:** lint only conflict-pair overrides for strength ([142baee](https://github.com/raci-sh/raci-spec/commit/142baee8b4b685bc5094d6412fa4fe297af5d8e5))
+* **spec:** make constraint events the only way to enable a preset ([cac57b8](https://github.com/raci-sh/raci-spec/commit/cac57b8888bba6940d0b981ac4f737601c563cb1))
+* **spec:** make constraint events the only way to enable a preset ([5c0dc6c](https://github.com/raci-sh/raci-spec/commit/5c0dc6c3f84105eb9815408911a305a5e3f611ca))
+* **spec:** scope preset-name and enable wording to constraint events ([c768562](https://github.com/raci-sh/raci-spec/commit/c7685625bddd092a33922c8bf2b4f3a9cf361b1d))
+
 ## [1.0.4](https://github.com/raci-sh/raci-spec/compare/v1.0.3...v1.0.4) (2026-12-06)
 
 
