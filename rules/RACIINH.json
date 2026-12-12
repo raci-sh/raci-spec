@@ -6,9 +6,9 @@
     "description": "Tighten-only inheritance of constraint policy, the override lint, and entry resolution across realm levels (SPEC.md section 3)."
   },
   "rule_set": {
-    "version": "0.1.30",
-    "timestamp": "2026-12-08T16:37:53Z",
-    "hash": "blake3:0dd2a2fc9d3bed6ff1bb7d23b735b40ce5e32e5d2d00b186181397efbfed953d"
+    "version": "0.1.31",
+    "timestamp": "2026-12-12T15:07:55Z",
+    "hash": "blake3:ef7e140c13ca27e2926f6fa0e04d2c7eac90540f70b84533f33b33c36dd31ff6"
   },
   "rules": [
     {
@@ -121,9 +121,9 @@
     },
     {
       "id": "RACIINH-013",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "The override lint MUST NOT compare preset or constraint-default rules for strength, since they enable no constraint.",
+      "body": "The override lint MUST NOT compare preset rules for strength, since they enable no constraint.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-08",
       "supersedes": null
