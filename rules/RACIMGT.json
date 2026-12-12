@@ -6,9 +6,9 @@
     "description": "Rules in force, bootstrap, rendering into SteerSpec and customer realms (SPEC.md section 6)."
   },
   "rule_set": {
-    "version": "0.1.99",
-    "timestamp": "2026-12-12T15:07:55Z",
-    "hash": "blake3:5103efad5bac7ec44791f71d5821ae44811da35cac4f787a1c1967e60fef801b"
+    "version": "0.1.115",
+    "timestamp": "2026-12-12T15:09:35Z",
+    "hash": "blake3:3b3d0ccc67fe1fa9fa230e42d9b70175d9631c763cc5d3504a8798b40890c182"
   },
   "rules": [
     {
@@ -441,6 +441,78 @@
       "body": "A fetched realm with a rule in force that names a resource by realm and id MUST be refused without writing to the log.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-22",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-049",
+      "revision": 0,
+      "state": "D",
+      "body": "The hash of each file in the path map of the digest of a fetched realm MUST be written as a digest, blake3 followed by a colon and 64 lowercase hexadecimal characters.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-050",
+      "revision": 0,
+      "state": "D",
+      "body": "The digest of a fetched realm MUST cover every JSON file of its source directory and of its subdirectories, realm.json included.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-051",
+      "revision": 0,
+      "state": "D",
+      "body": "The events that an init or a version change appends MUST have as actor the party that runs the command, with via import.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-052",
+      "revision": 0,
+      "state": "D",
+      "body": "The rules of a realm MUST live in the directory rules next to its .raci file, which holds its realm.json and, as its own entities, the other JSON files directly in that directory.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-053",
+      "revision": 0,
+      "state": "D",
+      "body": "A command given a realm id other than the realm.id of the realm.json of the realm MUST fail without writing to the log.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-054",
+      "revision": 0,
+      "state": "D",
+      "body": "A dependency on a realm other than sh.raci whose source is not github://<owner>/<repo>@v<version>/<path>, with version its declared version and v<version> a tag, MUST be refused without writing to the log.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-055",
+      "revision": 0,
+      "state": "D",
+      "body": "An init or a version change MUST fetch and pin only the dependency realms that the realm declares, never the dependencies of those realms.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "supersedes": null
+    },
+    {
+      "id": "RACIMGT-056",
+      "revision": 0,
+      "state": "D",
+      "body": "raci init on a log that holds an event MUST fail without writing to the log.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
       "supersedes": null
     }
   ],
@@ -875,6 +947,78 @@
       "content": "SPEC.md section 6.2",
       "added_by": "github:pleberre",
       "added_at": "2026-11-22",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-049/01",
+      "rule_ref": "RACIMGT-049",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-050/01",
+      "rule_ref": "RACIMGT-050",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-051/01",
+      "rule_ref": "RACIMGT-051",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-052/01",
+      "rule_ref": "RACIMGT-052",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-053/01",
+      "rule_ref": "RACIMGT-053",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-054/01",
+      "rule_ref": "RACIMGT-054",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-055/01",
+      "rule_ref": "RACIMGT-055",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
+      "revision": 0
+    },
+    {
+      "id": "RACIMGT-056/01",
+      "rule_ref": "RACIMGT-056",
+      "type": "reference",
+      "content": "SPEC.md section 6.2",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-12",
       "revision": 0
     }
   ]
