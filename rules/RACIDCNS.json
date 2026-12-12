@@ -3,12 +3,12 @@
   "entity": {
     "id": "RACIDCNS",
     "title": "RACI default constraints",
-    "description": "Inheritable default constraint configuration shipped for customer realms; structured bodies live in structured notes (SPEC.md sections 2 and 6)."
+    "description": "Inheritable default constraint configuration shipped for customer realms; structured bodies live in structured notes, except RACIDCNS-002, a prose rule that the schemas enforce (SPEC.md sections 2 and 6)."
   },
   "rule_set": {
-    "version": "0.1.11",
-    "timestamp": "2026-12-12T15:07:55Z",
-    "hash": "blake3:8872c99805bd0cc962faa5914c5b268ce3d58eb57e9c6ef3e637cea6ca1634d6"
+    "version": "0.1.12",
+    "timestamp": "2026-12-12T15:09:57Z",
+    "hash": "blake3:33691ecf3b63e1b55700d6ecafaabea2a52c9ff48f968c4facc5e8640614b7e5"
   },
   "rules": [
     {
@@ -62,7 +62,7 @@
       "id": "RACIDCNS-002/02",
       "rule_ref": "RACIDCNS-002",
       "type": "clarification",
-      "content": "Enforced by the schemas, with no payload: raci-event-1 switches separation-of-duties on only through add-pair, and a raci/1 preset cannot name it.",
+      "content": "Enforced by the schemas, with no payload: raci-event-1 cannot enable separation-of-duties by name, only an add-pair event or a conflict-pair rule in force puts it in effect, and a raci/1 preset cannot name it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-06",
       "revision": 3
