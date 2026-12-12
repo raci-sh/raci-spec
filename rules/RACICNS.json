@@ -6,9 +6,9 @@
     "description": "The named constraints that express strictness, and how a violating change is handled (SPEC.md section 2)."
   },
   "rule_set": {
-    "version": "0.1.122",
-    "timestamp": "2026-12-08T16:37:53Z",
-    "hash": "blake3:5ad790a5a8dbcefbf0b5738a87c675c5c4652ac945f083d92cc483b7e1ef9750"
+    "version": "0.1.123",
+    "timestamp": "2026-12-12T15:07:55Z",
+    "hash": "blake3:29f278741e750ad7adfd6b72f919fa199cf672d400c6e09fef39967a8ca312f8"
   },
   "rules": [
     {
@@ -418,9 +418,9 @@
     },
     {
       "id": "RACICNS-046",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "A preset or constraint-default rule in force MUST NOT enable a constraint.",
+      "body": "A preset rule in force MUST NOT enable a constraint.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-08",
       "supersedes": null
