@@ -6,9 +6,9 @@
     "description": "The append-only audit log: event shape, change transactions, hash chain and offline storage (SPEC.md section 4)."
   },
   "rule_set": {
-    "version": "0.1.230",
-    "timestamp": "2026-11-27T15:40:07Z",
-    "hash": "blake3:03236eb239ae08c10fd34a9eb64ff11bfa7ac28fd70bae3c689dcf5397ee00ec"
+    "version": "0.1.236",
+    "timestamp": "2026-12-13T08:32:55Z",
+    "hash": "blake3:a1d1f70519ad7f66f85540603b5d555ba6a6f5a94c9232875e1f96fcd0070dca"
   },
   "rules": [
     {
@@ -963,6 +963,33 @@
       "body": "A command that evaluates a change MUST fail without writing when a commit marker in a log that it reads records a head of another log that it reads which is not in that log.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-107",
+      "revision": 0,
+      "state": "D",
+      "body": "A command whose change is applied MUST exit with 0, and so MUST a command that succeeds and appends nothing.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-108",
+      "revision": 0,
+      "state": "D",
+      "body": "A command whose change is rejected and logged MUST exit with 1.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-109",
+      "revision": 0,
+      "state": "D",
+      "body": "A command that fails MUST write nothing to the log and exit with 2.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
       "supersedes": null
     }
   ],
@@ -1937,6 +1964,33 @@
       "content": "A change violates a constraint only where the violation involves one of its events (RACICNS-037).",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-107/01",
+      "rule_ref": "RACIAUD-107",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-108/01",
+      "rule_ref": "RACIAUD-108",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-109/01",
+      "rule_ref": "RACIAUD-109",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
       "revision": 0
     }
   ]
