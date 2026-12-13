@@ -6,9 +6,9 @@
     "description": "The append-only audit log: event shape, change transactions, hash chain and offline storage (SPEC.md section 4)."
   },
   "rule_set": {
-    "version": "0.1.236",
-    "timestamp": "2026-12-13T08:32:55Z",
-    "hash": "blake3:a1d1f70519ad7f66f85540603b5d555ba6a6f5a94c9232875e1f96fcd0070dca"
+    "version": "0.1.250",
+    "timestamp": "2026-12-13T08:51:33Z",
+    "hash": "blake3:10926862bf3dcb5cf500c98115e5a6b372461524c23feb4d1431c50141781ffd"
   },
   "rules": [
     {
@@ -988,6 +988,69 @@
       "revision": 0,
       "state": "D",
       "body": "A command that fails MUST write nothing to the log and exit with 2.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-110",
+      "revision": 0,
+      "state": "D",
+      "body": "A commit marker whose events are not exactly the ids of the other events of its change in log order MUST be treated as not being a valid event.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-111",
+      "revision": 0,
+      "state": "D",
+      "body": "An event of a change that follows an event of another change after an earlier event of its own change MUST be treated as not being a valid event.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-112",
+      "revision": 0,
+      "state": "D",
+      "body": "An applied commit marker whose change holds a rejected event MUST be treated as not being a valid event.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-113",
+      "revision": 0,
+      "state": "D",
+      "body": "A rejected commit marker whose change holds an applied event, or no rejected event whose reason is other than change-rejected, MUST be treated as not being a valid event.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-114",
+      "revision": 0,
+      "state": "D",
+      "body": "A rejected commit marker whose reason or detail differs from those of the first event in log order that caused the rejection MUST be treated as not being a valid event.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-115",
+      "revision": 0,
+      "state": "D",
+      "body": "An event whose realm is not the realm.id of the realm.json of the realm that owns the log MUST be treated as not being a valid event.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIAUD-116",
+      "revision": 0,
+      "state": "D",
+      "body": "An entry event of an applied change whose before differs from the roles that the realm records on its target just before it, earlier events of the same change included, MUST be treated as not being a valid event.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
@@ -1987,6 +2050,69 @@
     {
       "id": "RACIAUD-109/01",
       "rule_ref": "RACIAUD-109",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-110/01",
+      "rule_ref": "RACIAUD-110",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-111/01",
+      "rule_ref": "RACIAUD-111",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-112/01",
+      "rule_ref": "RACIAUD-112",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-113/01",
+      "rule_ref": "RACIAUD-113",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-114/01",
+      "rule_ref": "RACIAUD-114",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-115/01",
+      "rule_ref": "RACIAUD-115",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIAUD-116/01",
+      "rule_ref": "RACIAUD-116",
       "type": "reference",
       "content": "SPEC.md section 4.1",
       "added_by": "github:pleberre",

@@ -6,9 +6,9 @@
     "description": "The .raci materialised view and the raci verify report (SPEC.md sections 7 and 7.1)."
   },
   "rule_set": {
-    "version": "0.1.116",
-    "timestamp": "2026-11-27T15:40:07Z",
-    "hash": "blake3:00fdad16962efc0e8837500db4770aff103c7ffb663f3f4e5048080c08b29771"
+    "version": "0.1.123",
+    "timestamp": "2026-12-13T08:51:33Z",
+    "hash": "blake3:33871ed7f321c3d015878fb4903d264e13bc6405cccb7cc7ef940c3c776d719a"
   },
   "rules": [
     {
@@ -301,9 +301,9 @@
     },
     {
       "id": "RACIFILE-033",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "A verification report MUST include the findings recorded in commit markers, with severity and realm added.",
+      "body": "A verification report MUST include the findings recorded in applied commit markers, with severity and realm added.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
       "supersedes": null
@@ -495,6 +495,33 @@
       "body": "Verification MUST report a read-mismatch finding of severity error, with the realm of the log read, when a commit marker records a head of another log that is not in that log.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-055",
+      "revision": 0,
+      "state": "D",
+      "body": "Verification MUST replay the log up to the head of a stale view and report view-mismatch when the view differs from that state.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-056",
+      "revision": 0,
+      "state": "D",
+      "body": "Verification MUST report view-mismatch for a view whose head is not a commit marker, nor the empty head.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-057",
+      "revision": 0,
+      "state": "D",
+      "body": "A verification report MUST NOT include the findings recorded in a rejected commit marker.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
       "supersedes": null
     }
   ],
@@ -983,6 +1010,33 @@
       "content": "SPEC.md section 7.1",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-055/01",
+      "rule_ref": "RACIFILE-055",
+      "type": "reference",
+      "content": "SPEC.md section 7",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-056/01",
+      "rule_ref": "RACIFILE-056",
+      "type": "reference",
+      "content": "SPEC.md section 7",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-057/01",
+      "rule_ref": "RACIFILE-057",
+      "type": "reference",
+      "content": "SPEC.md section 7.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
       "revision": 0
     }
   ]
