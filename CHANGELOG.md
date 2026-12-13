@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/raci-sh/raci-spec/compare/v1.0.5...v1.0.6) (2026-12-13)
+
+
+### Bug Fixes
+
+* **spec:** drop constraint-default, settle raci init, define exit codes ([#25](https://github.com/raci-sh/raci-spec/issues/25)) ([def4fe8](https://github.com/raci-sh/raci-spec/commit/def4fe87cbdd5927b122fcba97b241abecacd496))
+
 ## [1.0.5](https://github.com/raci-sh/raci-spec/compare/v1.0.4...v1.0.5) (2026-12-11)
 
 
