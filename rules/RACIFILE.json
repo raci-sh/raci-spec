@@ -6,9 +6,9 @@
     "description": "The .raci materialised view and the raci verify report (SPEC.md sections 7 and 7.1)."
   },
   "rule_set": {
-    "version": "0.1.133",
-    "timestamp": "2026-12-13T08:58:17Z",
-    "hash": "blake3:cf563f811e4f859afef54260817081eec05e3bb042dac5dc77490bdb2e26042d"
+    "version": "0.1.136",
+    "timestamp": "2026-12-13T08:59:41Z",
+    "hash": "blake3:f59f9d70fbc7a463907d5e56c93c86356293365f2239b63d4cb10d2842754911"
   },
   "rules": [
     {
@@ -528,7 +528,7 @@
       "id": "RACIFILE-058",
       "revision": 0,
       "state": "D",
-      "body": "Verification MUST report the seq-mismatch, torn-line, unsupported-version, view-ahead and stale-view findings of a log, and a hash-mismatch of its chain or of a line that is not an event, whatever other damage the log has.",
+      "body": "Verification MUST report the seq-mismatch, torn-line, unsupported-version, view-ahead and stale-view findings of a log, and a hash-mismatch of a hash, a link, or a complete line that is not an event or fails the event schema, whatever other damage the log has.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
@@ -537,7 +537,7 @@
       "id": "RACIFILE-059",
       "revision": 0,
       "state": "D",
-      "body": "Unless the chain of a log has a hash-mismatch or the log has an unsupported-version finding, verification MUST walk the log in order and report the incomplete-change, pin-mismatch, pin-downgrade, dangling-reference and read-mismatch findings and the findings of applied commit markers that the walk meets.",
+      "body": "Unless verification found a hash-mismatch of a hash, a link or a complete line of a log, or an unsupported-version finding, it MUST walk the log in order and report the incomplete-change, pin-mismatch, pin-downgrade, dangling-reference and read-mismatch findings and the findings of applied commit markers that the walk meets.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
@@ -555,7 +555,7 @@
       "id": "RACIFILE-061",
       "revision": 0,
       "state": "D",
-      "body": "Verification MUST report view-mismatch, unrecorded-rule and tree-violation only for a log that can be replayed.",
+      "body": "Verification MUST report view-mismatch, unrecorded-rule, tree-violation and descendant-violation only for a log that can be replayed.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
