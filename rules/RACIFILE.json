@@ -6,9 +6,9 @@
     "description": "The .raci materialised view and the raci verify report (SPEC.md sections 7 and 7.1)."
   },
   "rule_set": {
-    "version": "0.1.123",
-    "timestamp": "2026-12-13T08:51:33Z",
-    "hash": "blake3:33871ed7f321c3d015878fb4903d264e13bc6405cccb7cc7ef940c3c776d719a"
+    "version": "0.1.125",
+    "timestamp": "2026-12-13T08:53:08Z",
+    "hash": "blake3:7f5ba87741ab1848d8caf610377c178fb1fdedd8772076d40bbc48a4082c74a4"
   },
   "rules": [
     {
@@ -501,7 +501,7 @@
       "id": "RACIFILE-055",
       "revision": 0,
       "state": "D",
-      "body": "Verification MUST replay the log up to the head of a stale view and report view-mismatch when the view differs from that state.",
+      "body": "For a log that can be replayed, verification MUST replay the log up to the head of a stale view and report view-mismatch when the view differs from that state.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
@@ -510,7 +510,7 @@
       "id": "RACIFILE-056",
       "revision": 0,
       "state": "D",
-      "body": "Verification MUST report view-mismatch for a view whose head is not a commit marker, nor the empty head.",
+      "body": "For a log that can be replayed, verification MUST report view-mismatch for a view whose head is not a commit marker, nor the empty head.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
