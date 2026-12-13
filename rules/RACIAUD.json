@@ -6,9 +6,9 @@
     "description": "The append-only audit log: event shape, change transactions, hash chain and offline storage (SPEC.md section 4)."
   },
   "rule_set": {
-    "version": "0.1.250",
-    "timestamp": "2026-12-13T08:51:33Z",
-    "hash": "blake3:10926862bf3dcb5cf500c98115e5a6b372461524c23feb4d1431c50141781ffd"
+    "version": "0.1.252",
+    "timestamp": "2026-12-13T15:28:17Z",
+    "hash": "blake3:86e27789827da4866d4facf409acd1942e63732efe07e31795dd2a46acd41330"
   },
   "rules": [
     {
@@ -1023,7 +1023,7 @@
       "id": "RACIAUD-113",
       "revision": 0,
       "state": "D",
-      "body": "A rejected commit marker whose change holds an applied event, or no rejected event whose reason is other than change-rejected, MUST be treated as not being a valid event.",
+      "body": "A rejected commit marker whose change holds an applied event, or holds among the other events of its change no rejected event whose reason is other than change-rejected, MUST be treated as not being a valid event.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
@@ -1032,7 +1032,7 @@
       "id": "RACIAUD-114",
       "revision": 0,
       "state": "D",
-      "body": "A rejected commit marker whose reason or detail differs from those of the first event in log order that caused the rejection MUST be treated as not being a valid event.",
+      "body": "A rejected commit marker whose reason or detail differs from those of the first event in log order, other than the marker, that caused the rejection MUST be treated as not being a valid event.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-13",
       "supersedes": null
