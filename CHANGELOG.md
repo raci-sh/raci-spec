@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/raci-sh/raci-spec/compare/v1.0.6...v1.0.7) (2026-12-17)
+
+
+### Bug Fixes
+
+* **spec:** settle the replay and verification checks for event format 1 ([#27](https://github.com/raci-sh/raci-spec/issues/27)) ([766e204](https://github.com/raci-sh/raci-spec/commit/766e2049833b20a678e0a5593ebc96147520e4da))
+
 ## [1.0.6](https://github.com/raci-sh/raci-spec/compare/v1.0.5...v1.0.6) (2026-12-13)
 
 
