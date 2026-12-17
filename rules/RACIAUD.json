@@ -6,9 +6,9 @@
     "description": "The append-only audit log: event shape, change transactions, hash chain and offline storage (SPEC.md section 4)."
   },
   "rule_set": {
-    "version": "0.1.252",
-    "timestamp": "2026-12-13T15:28:17Z",
-    "hash": "blake3:86e27789827da4866d4facf409acd1942e63732efe07e31795dd2a46acd41330"
+    "version": "0.1.253",
+    "timestamp": "2026-12-17T15:53:37Z",
+    "hash": "blake3:2753dd8d0f9506acc0f892fbcf84b40df21f809f87d0a35690194c5844e8f654"
   },
   "rules": [
     {
@@ -346,9 +346,9 @@
     },
     {
       "id": "RACIAUD-038",
-      "revision": 1,
+      "revision": 2,
       "state": "D",
-      "body": "Verification MUST recompute every hash, check every prev_hash link and check that seq runs from 1 without gap or repeat, failing at the first mismatch.",
+      "body": "Verification MUST recompute every hash and check every prev_hash link, reporting only the first mismatch, and check along the whole log that seq runs from 1 without gap or repeat.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
       "supersedes": null

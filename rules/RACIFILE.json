@@ -6,9 +6,9 @@
     "description": "The .raci materialised view and the raci verify report (SPEC.md sections 7 and 7.1)."
   },
   "rule_set": {
-    "version": "0.1.137",
-    "timestamp": "2026-12-13T11:07:47Z",
-    "hash": "blake3:42e1509ed8907610eb44249b274fb2027a30485a6e1aaa87283759e897cb3553"
+    "version": "0.1.138",
+    "timestamp": "2026-12-17T15:53:37Z",
+    "hash": "blake3:89da17bc260f6c0eddea2d69ffc2639429e8398fabbd3522fc5bb5b5cd7d69d1"
   },
   "rules": [
     {
@@ -303,7 +303,7 @@
       "id": "RACIFILE-033",
       "revision": 1,
       "state": "D",
-      "body": "A verification report MUST include the findings recorded in applied commit markers, with severity and realm added.",
+      "body": "A verification report MUST include the findings recorded in the applied commit markers that its walk of the log meets, with severity and realm added.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
       "supersedes": null
