@@ -6,9 +6,9 @@
     "description": "The .raci materialised view and the raci verify report (SPEC.md sections 7 and 7.1)."
   },
   "rule_set": {
-    "version": "0.1.116",
-    "timestamp": "2026-11-27T15:40:07Z",
-    "hash": "blake3:00fdad16962efc0e8837500db4770aff103c7ffb663f3f4e5048080c08b29771"
+    "version": "0.1.138",
+    "timestamp": "2026-12-17T15:53:37Z",
+    "hash": "blake3:89da17bc260f6c0eddea2d69ffc2639429e8398fabbd3522fc5bb5b5cd7d69d1"
   },
   "rules": [
     {
@@ -301,9 +301,9 @@
     },
     {
       "id": "RACIFILE-033",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "A verification report MUST include the findings recorded in commit markers, with severity and realm added.",
+      "body": "A verification report MUST include the findings recorded in the applied commit markers that its walk of the log meets, with severity and realm added.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
       "supersedes": null
@@ -495,6 +495,69 @@
       "body": "Verification MUST report a read-mismatch finding of severity error, with the realm of the log read, when a commit marker records a head of another log that is not in that log.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-055",
+      "revision": 0,
+      "state": "D",
+      "body": "For a log that can be replayed, verification MUST replay the log up to the head of a stale view and report view-mismatch when the view differs from that state.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-056",
+      "revision": 0,
+      "state": "D",
+      "body": "For a log that can be replayed, verification MUST report view-mismatch for a view whose head is not a commit marker, nor the empty head.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-057",
+      "revision": 0,
+      "state": "D",
+      "body": "A verification report MUST NOT include the findings recorded in a rejected commit marker.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-058",
+      "revision": 0,
+      "state": "D",
+      "body": "Verification MUST report the seq-mismatch, torn-line, unsupported-version, view-ahead and stale-view findings of a log, and a hash-mismatch of a hash, a link, or a complete line that is not an event or fails the event schema, whatever other damage the log has.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-059",
+      "revision": 0,
+      "state": "D",
+      "body": "Unless verification found a hash-mismatch of a hash, a link, or a complete line that is not an event or fails the event schema, or an unsupported-version finding, it MUST walk the log in order and report the incomplete-change, pin-mismatch, pin-downgrade, dangling-reference and read-mismatch findings and the findings of applied commit markers that the walk meets.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-060",
+      "revision": 0,
+      "state": "D",
+      "body": "The walk of a log by verification MUST stop at the first event that it finds not valid, reported as hash-mismatch.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "RACIFILE-061",
+      "revision": 0,
+      "state": "D",
+      "body": "Verification MUST report view-mismatch, unrecorded-rule, tree-violation and descendant-violation only for a log that can be replayed.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
       "supersedes": null
     }
   ],
@@ -983,6 +1046,69 @@
       "content": "SPEC.md section 7.1",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-055/01",
+      "rule_ref": "RACIFILE-055",
+      "type": "reference",
+      "content": "SPEC.md section 7",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-056/01",
+      "rule_ref": "RACIFILE-056",
+      "type": "reference",
+      "content": "SPEC.md section 7",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-057/01",
+      "rule_ref": "RACIFILE-057",
+      "type": "reference",
+      "content": "SPEC.md section 7.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-058/01",
+      "rule_ref": "RACIFILE-058",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-059/01",
+      "rule_ref": "RACIFILE-059",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-060/01",
+      "rule_ref": "RACIFILE-060",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "revision": 0
+    },
+    {
+      "id": "RACIFILE-061/01",
+      "rule_ref": "RACIFILE-061",
+      "type": "reference",
+      "content": "SPEC.md section 4.1",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
       "revision": 0
     }
   ]
